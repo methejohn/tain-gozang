@@ -1,0 +1,1378 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>타인의 고장</title>
+    <meta
+      name="description"
+      content="아마도 끝내 다 알 수 없을 ‘타인의 고장’. 여러 작가와 예술인들이 각자의 시선으로 바라보고 작업한 것들을 아카이브했습니다. 익숙한 풍경이 누군가에게는 새로운 감각과 영감이 되기를 바랍니다."
+    />
+
+    <meta name="theme-color" content="#6dc396" />
+
+    <link rel="canonical" href="https://tain-gozang.com/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="타인의 고장" />
+    <meta
+      property="og:description"
+      content="아마도 끝내 다 알 수 없을 ‘타인의 고장’. 여러 작가와 예술인들이 각자의 시선으로 바라보고 작업한 것들을 아카이브했습니다. 익숙한 풍경이 누군가에게는 새로운 감각과 영감이 되기를 바랍니다."
+    />
+    <meta property="og:image" content="/images/og.png" />
+    <meta property="og:url" content="https://tain-gozang.com/" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="타인의 고장" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="타인의 고장" />
+    <meta
+      name="twitter:description"
+      content="아마도 끝내 다 알 수 없을 ‘타인의 고장’. 여러 작가와 예술인들이 각자의 시선으로 바라보고 작업한 것들을 아카이브했습니다. 익숙한 풍경이 누군가에게는 새로운 감각과 영감이 되기를 바랍니다."
+    />
+    <meta name="twitter:image" content="/images/og.png" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <script type="module" src="./assets/js/script.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <main class="main">
+        <canvas class="canvas"></canvas>
+      </main>
+
+      <aside class="sidebar" aria-label="컨트롤">
+        <div class="sound">
+          <button class="btn-sound" aria-pressed="false">
+            소리
+            <span class="circle"></span>
+            <img src="/images/toggle_bg.png" alt="" loading="lazy" />
+          </button>
+          <div class="sound-panel">
+            <p class="sound-hint" role="status" aria-live="polite">
+              바람이 모이는 곳을 찾아 소리를 따라가세요.
+            </p>
+            <div class="progress-bar" aria-label="가까움 표시">
+              <div class="track" aria-hidden="true">
+                <span class="track-marker">
+                  <img src="/images/track_marker.png" alt="" />
+                </span>
+              </div>
+              <span class="marker" aria-hidden="true">
+                <img src="/images/marker.png" alt="" />
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="story">
+          <button
+            class="btn-story"
+            aria-pressed="false"
+            aria-controls="story-panel"
+          >
+            이야기
+            <img src="/images/toggle_bg.png" alt="" loading="lazy" />
+          </button>
+          <div
+            class="story-panel"
+            id="story-panel"
+            role="region"
+            aria-label="이야기 목록"
+          >
+            <ul class="story-list">
+              <li class="story-item">
+                <div class="story-stage">
+                  <button data-stage="0막" style="--icon-size: 47.2%">
+                    <img
+                      src="/images/stage0_btn.png"
+                      alt="0막"
+                      loading="lazy"
+                    />
+                    <img
+                      src="/images/stage0_btn_on.png"
+                      alt=""
+                      class="on"
+                      aria-hidden="true"
+                    />
+                  </button>
+                </div>
+                <div class="story-link">
+                  <button data-stage="0막">타인의 고장</button>
+                </div>
+              </li>
+              <li class="story-item">
+                <div class="story-stage">
+                  <button data-stage="1막" style="--icon-size: 64.1%">
+                    <img
+                      src="/images/stage1_btn.png"
+                      alt="1막"
+                      loading="lazy"
+                    />
+                    <img
+                      src="/images/stage1_btn_on.png"
+                      alt=""
+                      class="on"
+                      aria-hidden="true"
+                    />
+                  </button>
+                </div>
+                <div class="story-link">
+                  <button data-stage="1막">
+                    어부는 풍랑을 만나 살던 곳을 떠난다
+                  </button>
+                </div>
+              </li>
+              <li class="story-item">
+                <div class="story-stage">
+                  <button data-stage="2-1막" style="--icon-size: 53.5%">
+                    <img
+                      src="/images/stage2-1_btn.png"
+                      alt="2-1막"
+                      loading="lazy"
+                    />
+                    <img
+                      src="/images/stage2-1_btn_on.png"
+                      alt=""
+                      class="on"
+                      aria-hidden="true"
+                    />
+                  </button>
+                  <button data-stage="2-2막" style="--icon-size: 59.9%">
+                    <img
+                      src="/images/stage2-2_btn.png"
+                      alt="2-2막"
+                      loading="lazy"
+                    />
+                    <img
+                      src="/images/stage2-2_btn_on.png"
+                      alt=""
+                      class="on"
+                      aria-hidden="true"
+                    />
+                  </button>
+                </div>
+                <div class="story-link">
+                  <button data-stage="2-1막">
+                    그렇게 풍랑과 동행한 길 끝에서,<br />그는 낯선 땅에 닿는다
+                  </button>
+                </div>
+              </li>
+              <li class="story-item">
+                <div class="story-stage">
+                  <button data-stage="3막" style="--icon-size: 64.8%">
+                    <img
+                      src="/images/stage3_btn.png"
+                      alt="3막"
+                      loading="lazy"
+                    />
+                    <img
+                      src="/images/stage3_btn_on.png"
+                      alt=""
+                      class="on"
+                      aria-hidden="true"
+                    />
+                  </button>
+                </div>
+                <div class="story-link">
+                  <button data-stage="3막">
+                    그는 땅의 결을 더듬어 삶을 짓고,<br />바람의 길을 따라
+                    숨결을 불어넣는다
+                  </button>
+                </div>
+              </li>
+              <li class="story-item">
+                <div class="story-stage">
+                  <button data-stage="4-1막" style="--icon-size: 90.1%">
+                    <img
+                      src="/images/stage4-1_btn.png"
+                      alt="4-1막"
+                      loading="lazy"
+                    />
+                    <img
+                      src="/images/stage4-1_btn_on.png"
+                      alt=""
+                      class="on"
+                      aria-hidden="true"
+                    />
+                  </button>
+                  <button data-stage="4-2막" style="--icon-size: 100%">
+                    <img
+                      src="/images/stage4-2_btn.png"
+                      alt="4-2막"
+                      loading="lazy"
+                    />
+                    <img
+                      src="/images/stage4-2_btn_on.png"
+                      alt=""
+                      class="on"
+                      aria-hidden="true"
+                    />
+                  </button>
+                </div>
+                <div class="story-link">
+                  <button data-stage="4-1막">
+                    어부와 함께 머물던 바람은<br />이야기를 가지고 떠나간다
+                  </button>
+                </div>
+              </li>
+              <li class="story-item">
+                <div class="story-stage">
+                  <button data-stage="5-1막" style="--icon-size: 62%">
+                    <img
+                      src="/images/stage5-1_btn.png"
+                      alt="5-1막"
+                      loading="lazy"
+                    />
+                    <img
+                      src="/images/stage5-1_btn_on.png"
+                      alt=""
+                      class="on"
+                      aria-hidden="true"
+                    />
+                  </button>
+                  <button data-stage="5-2막" style="--icon-size: 84%">
+                    <img
+                      src="/images/stage5-2_btn.png"
+                      alt="5-2막"
+                      loading="lazy"
+                    />
+                    <img
+                      src="/images/stage5-2_btn_on.png"
+                      alt=""
+                      class="on"
+                      aria-hidden="true"
+                    />
+                  </button>
+                </div>
+                <div class="story-link">
+                  <button data-stage="5-1막">
+                    바람이 가져간 이야기는 먼 데서 흩어지고 울리며,<br />또 다른
+                    바람이 되어 이어진다
+                  </button>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="zoom">
+          <button class="zoom-in" aria-label="줌 인">가까이</button>
+          <button class="zoom-out" aria-label="줌 아웃">멀리</button>
+        </div>
+      </aside>
+
+      <section
+        class="story-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="story-modal-title"
+        aria-describedby="story-modal-desc"
+      >
+        <div class="story-modal_stack"></div>
+      </section>
+    </div>
+
+    <template id="tpl-story-paper">
+      <article
+        class="story-modal_paper"
+        role="document"
+        data-modal=""
+        tabindex="-1"
+      >
+        <div class="inner">
+          <div class="story-bg_right">
+            <img src="/images/story-bg_right.png" alt="" />
+          </div>
+          <header class="story-modal_header">
+            <span class="story-tag" hidden></span>
+            <h2 class="story-modal_title"></h2>
+          </header>
+          <div class="story-modal_body">
+            <div class="story-doc"></div>
+            <div class="story-marker" aria-hidden="true">
+              <img src="/images/story-marker.png" alt="" />
+            </div>
+          </div>
+          <button class="btn-next">
+            <img src="/images/btn-next.png" alt="" />
+          </button>
+        </div>
+      </article>
+    </template>
+
+    <template id="tpl-stage-0">
+      <figure class="story-image">
+        <img src="/images/story0.png" alt="고장마을 이야기" />
+        <figcaption class="story-hover">
+          <h3>고장 마을 이야기 (마을 유래)</h3>
+          <p>
+            “…우리 마을을 설립한 사람은 달성서씨가 여수 화양면에서 살면서
+            고기잡이를 하던 중 풍랑을 만나 우리 마을로 피난을 오면서 마을이
+            형성되었는데, …<br />그 후 대구서씨 뒤를 이어 전주이씨, 김해김씨,
+            …등 여러 성을 가지신 분들이 우리 마을을 일구어 나가고 있다.…”
+          </p>
+        </figcaption>
+      </figure>
+      <div class="story-text">
+        <p>
+          바람을 어떻게 들을 수 있을까. 일상에는 목소리를 높이지 않는 이야기들이
+          있다. 모든 스쳐가는 바람을 잡을 수 없듯, 드러나지 않은 채 삶의
+          도처에서 조용히 머무르는 감각들. 이 일상의 침묵을 어떻게 들을 수
+          있을까.
+        </p>
+        <p>
+          <em>순천 별량면에 위치한 고장마을은</em> 오래전 한 어부가 풍랑을 만나
+          우연히 닿아 터를 이루면서 시작된 곳이다. 이후 여러 성씨가 스치고
+          머물며 덧입힌 시간들이 층을 이루어 왔다. 화려한 상징과 특별한 지형은
+          없지만, 대나무 숲과 집들, 갯벌과 바람이 서로 얽혀 마을을 이어온다.
+        </p>
+        <p>
+          오래된 생활의 장면들이 하나씩 사라지고 아이 울음소리가 들리지 않는
+          지금, 마을을 어떻게 기억할 것인가라는 질문은 더욱 절실해졌다. 그러나
+          갯벌의 진흙을 그러모아 유리병에 담는다고 그것을 바다라고 부를 수
+          있을까. 물때를 기억하는 몸의 감각, 계절이 바뀔 때마다 어김없이
+          스며드는 냄새, 반복되는 노동의 몸짓과 갯벌의 기척. — 서로를 연결하는
+          줄거리 — 타인의 고장, 그 일상은 손안에 그러쥘 수 없이, 그저 흘러가는
+          결들로 흐릿하게 어림할 뿐이다.
+        </p>
+        <p>
+          연고 없는 타인의 일상에 잠시나마 닿을 방법은 없을까. 우리가 시도할 수
+          있는 것은 들리지 않는 바람을 듣는 일이다.
+          <em>현재까지 마을을 엮어내 온 유래 설화에 주목한다.</em>
+          그로부터 머물다 떠난 존재들의 흔적과 잠재된 기억들, 그 시간의 결을
+          오늘과 내일을 잇는 문단과 공백 사이의 조용한 힘으로 조심스레 더듬어
+          보는 일뿐이다.
+        </p>
+        <p>
+          «타인의 고장»은 사라져 가는 마을의 초상을 복제하고 재현하기보다, 낯선
+          장소와 삶에 다가가는 관계를 열어가고자 기획되었다. 타인의 삶과 그 터를
+          ‘이해했다’고 선언하는 방식보다, 타자를 타자로 두는 태도. 해석하거나
+          소유하려 하지 않고, 그저 그들의 시간을 지탱하는 침묵에 잠시 머무르고자
+          한다.<br />
+          고장마을을 하나의 고정된 장소로 규정하기보다,
+          <em>소리·바람·갯벌·사물·흔적이</em> 매 순간 흘러가며 겹겹이 쌓여 온
+          결로 받아들인다. <em>외부인</em>으로서 우리가 만날 수 있는 조각들을
+          따라가며, 침묵하는 이야기를 듣는다.
+        </p>
+        <p>
+          이야기를 듣는 행위는 곧 이야기하는 행위가 된다. 우리가 만난 이야기는
+          마을 바깥으로 옮아가고, 새로운 화자에게로 나아간다. 마을의 일상이
+          침묵하더라도. 잠시 도래했다 떠나는 철새, 바다의 숨통을 여는 갯벌의
+          존재들, 그곳을 머물다 지나는 많은 이들의 존재, 장소의 안과 밖을
+          엮어내며 경계를 지우는 이들의 이야기가 계속해서 이어지기를 바란다.
+        </p>
+      </div>
+      <hr />
+      <ul class="story-meta">
+        <li class="story-meta_row">
+          <h3 class="story-meta_label">기획</h3>
+          <div class="story-meta_body">
+            <ul class="pair-list">
+              <li class="pair">
+                <span class="ko">이십이</span>
+                <span class="en">HanHeaJi</span>
+              </li>
+              <li class="pair">
+                <span class="ko">김산</span>
+                <span class="en">Kim SeANa</span>
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li class="story-meta_row">
+          <h3 class="story-meta_label">참여작가</h3>
+          <div class="story-meta_body">
+            <ul class="artist-list" aria-label="참여작가 목록">
+              <li class="artist-item">
+                <button
+                  class="btn-artist"
+                  data-accordion-btn
+                  aria-expanded="false"
+                  aria-controls="artist-panel-sorigolnamdo"
+                  id="artist-btn-sorigolnamdo"
+                >
+                  소리골남도
+                </button>
+                <div
+                  class="artist-panel"
+                  data-accordion-panel
+                  role="region"
+                  aria-labelledby="artist-btn-sorigolnamdo"
+                  id="artist-panel-sorigolnamdo"
+                >
+                  <div class="artist-panel_inner">
+                    <ul class="role-list">
+                      <li>
+                        배양순 - 소리북,소징,꽹과리,오션드럼,스프링드럼,레인스틱
+                      </li>
+                      <li>전남숙 - 판소리,구음,워낭</li>
+                      <li>김윤설 - 대징,장구</li>
+                      <li>신승희 - 북</li>
+                      <li>MixTon(김상수) - 녹음</li>
+                    </ul>
+                    <hr class="credit-rule" />
+                    <p class="desc">
+                      소리골남도는 한국전통민속예술의 보존·전승·보급업무에
+                      기여하며, 전통예술의 발굴과 창의적 작품 제작을 통한 대중화
+                      사업에 힘쓰고 있다. 또한 잊혀지는 문화유산을 시대적으로
+                      재조명하고, 향토문화유산의 가치를 전달·공유하며 인식을
+                      확산해 저변을 확장하고자 한다. 더불어 마당에서 연행되던
+                      전통문화유산을 시대에 부합한 공연예술로 전환해 대중의
+                      관심과 공감을 이끌어내는 데 주력한다.
+                    </p>
+                    <div class="works">
+                      <button
+                        class="btn-works-toggle active"
+                        aria-expanded="true"
+                        aria-controls="works-panel-sorigolnamdo"
+                        id="works-btn-sorigolnamdo"
+                      >
+                        참여작업
+                      </button>
+                      <div
+                        class="works-panel"
+                        id="works-panel-sorigolnamdo"
+                        aria-labelledby="works-btn-sorigolnamdo"
+                      >
+                        <div class="work-buttons">
+                          <button class="btn-work" data-stage="3막">
+                            [바람의 무보]
+                          </button>
+                          <button class="btn-work" data-stage="4-2막">
+                            [서씨 이야기]
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="artist-item">
+                <button
+                  class="btn-artist"
+                  data-accordion-btn
+                  aria-expanded="false"
+                  aria-controls="artist-panel-ian"
+                  id="artist-btn-ian"
+                >
+                  이안
+                </button>
+                <div
+                  class="artist-panel"
+                  data-accordion-panel
+                  role="region"
+                  aria-labelledby="artist-btn-ian"
+                  id="artist-panel-ian"
+                >
+                  <div class="artist-panel_inner">
+                    <ul class="role-list">
+                      <li>Park JunSang</li>
+                    </ul>
+                    <hr class="credit-rule" />
+                    <p class="desc">
+                      지나간 흔적들과 부서져 남겨진 파편들을 흥미롭게
+                      바라본다.<br />
+                      대체로 적극적인 관념의 개입보다 관찰에서 파생되는 해석에
+                      더 관심이 있다. 몇몇 시각화 장치와 프로그램, 또는 흙으로
+                      개인에게 남은 조각들을 현실로 가져오는 실험을 한다.
+                    </p>
+                    <div class="works">
+                      <button
+                        class="btn-works-toggle active"
+                        aria-expanded="true"
+                        aria-controls="works-panel-ian"
+                        id="works-btn-ian"
+                      >
+                        참여작업
+                      </button>
+                      <div
+                        class="works-panel"
+                        id="works-panel-ian"
+                        aria-labelledby="works-btn-ian"
+                      >
+                        <div class="work-buttons">
+                          <p>현장 촬영 및 아카이브 영상 제작</p>
+                          <button class="btn-work" data-stage="0막-영상">
+                            [타인의 고장-기록]
+                          </button>
+                          <button class="btn-work" data-stage="2-1막">
+                            [타인의 고장-인터뷰]
+                          </button>
+                          <button class="btn-work" data-stage="3막">
+                            [바람의 무보]
+                          </button>
+                          <button class="btn-work" data-stage="4-2막">
+                            [서씨 이야기]
+                          </button>
+                          <button class="btn-work" data-stage="5-2막">
+                            [전시 《타인의 고장—옮아가기》]
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="artist-item">
+                <button
+                  class="btn-artist"
+                  data-accordion-btn
+                  aria-expanded="false"
+                  aria-controls="artist-panel-jeondohee"
+                  id="artist-btn-jeondohee"
+                >
+                  전도희
+                </button>
+                <div
+                  class="artist-panel"
+                  data-accordion-panel
+                  role="region"
+                  aria-labelledby="artist-btn-jeondohee"
+                  id="artist-panel-jeondohee"
+                >
+                  <div class="artist-panel_inner">
+                    <ul class="role-list">
+                      <li>LEAMMONN</li>
+                    </ul>
+                    <hr class="credit-rule" />
+                    <p class="desc">
+                      LEAMMONN(전도희)은 서울을 기반으로 활동하는 AI 아티스트로,
+                      가상이 물리적 현실보다 더 본질적인 실재감을 갖는 '전송된
+                      세계(Transmitted World)'를 탐구한다. "Feels Real. Is
+                      Not."이라는 선언 아래, 작가는 인간의 의식이 신체라는
+                      물리적 경계를 넘어 AI와 융합하는 진화의 궤적을 조망한다.
+                      그는 이 전이의 임계점을 AI 영상으로 포착하며, 익숙하면서도
+                      근본적으로 낯선 미래를 위한 새로운 시각 언어를 구축하고
+                      있다.
+                    </p>
+                    <div class="works">
+                      <button
+                        class="btn-works-toggle active"
+                        aria-expanded="true"
+                        aria-controls="works-panel-jeondohee"
+                        id="works-btn-jeondohee"
+                      >
+                        참여작업
+                      </button>
+                      <div
+                        class="works-panel"
+                        id="works-panel-jeondohee"
+                        aria-labelledby="works-btn-jeondohee"
+                      >
+                        <div class="work-buttons">
+                          <button class="btn-work" data-stage="5-1막">
+                            [the 3rd Landscape]
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="artist-item">
+                <button
+                  class="btn-artist"
+                  data-accordion-btn
+                  aria-expanded="false"
+                  aria-controls="artist-panel-jeonyeoul"
+                  id="artist-btn-jeonyeoul"
+                >
+                  전여울
+                </button>
+                <div
+                  class="artist-panel"
+                  data-accordion-panel
+                  role="region"
+                  aria-labelledby="artist-btn-jeonyeoul"
+                  id="artist-panel-jeonyeoul"
+                >
+                  <div class="artist-panel_inner">
+                    <hr class="credit-rule" />
+                    <p class="desc">
+                      아동문학을 전공하고 여러 권의 책을 펴냈습니다.<br />현재
+                      고흥을 기반으로 지역의 장소와 사람들, 그 안에 머무는
+                      감정과 기억을 글로 담아내는 작업을 하고 있습니다.
+                    </p>
+                    <div class="works">
+                      <button
+                        class="btn-works-toggle active"
+                        aria-expanded="true"
+                        aria-controls="works-panel-jeonyeoul"
+                        id="works-btn-jeonyeoul"
+                      >
+                        참여작업
+                      </button>
+                      <div
+                        class="works-panel"
+                        id="works-panel-jeonyeoul"
+                        aria-labelledby="works-btn-jeonyeoul"
+                      >
+                        <div class="work-buttons">
+                          <button class="btn-work" data-stage="1막">
+                            [바람이 머무는 마을, 삶을 품다]
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li class="artist-item">
+                <button
+                  class="btn-artist"
+                  data-accordion-btn
+                  aria-expanded="false"
+                  aria-controls="artist-panel-hoiyo"
+                  id="artist-btn-hoiyo"
+                >
+                  호이요
+                </button>
+                <div
+                  class="artist-panel"
+                  data-accordion-panel
+                  role="region"
+                  aria-labelledby="artist-btn-hoiyo"
+                  id="artist-panel-hoiyo"
+                >
+                  <div class="artist-panel_inner">
+                    <ul class="role-list">
+                      <li>김예진</li>
+                      <li>박수현</li>
+                    </ul>
+                    <hr class="credit-rule" />
+                    <p class="desc">
+                      호이요는 소리와 이미지를 다루는 예술 콜렉티브입니다.<br />보고
+                      들은 것, 연결된 것, 흐릿한 것들 곁에 머물렀다가 떠나기를
+                      반복합니다.<br />구례에 작은 공간을 마련하여 구멍을 만드는
+                      일을 하고 있습니다.
+                    </p>
+                    <div class="works">
+                      <button
+                        class="btn-works-toggle active"
+                        aria-expanded="true"
+                        aria-controls="works-panel-hoiyo"
+                        id="works-btn-hoiyo"
+                      >
+                        참여작업
+                      </button>
+                      <div
+                        class="works-panel"
+                        id="works-panel-hoiyo"
+                        aria-labelledby="works-btn-hoiyo"
+                      >
+                        <div class="work-buttons">
+                          <button class="btn-work" data-stage="2-2막">
+                            [겹과 겹]
+                          </button>
+                          <button class="btn-work" data-stage="5-2막">
+                            [전시 《타인의 고장—옮아가기》]
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li class="story-meta_row">
+          <h3 class="story-meta_label">도움주신 분들</h3>
+          <div class="story-meta_body">
+            <p class="names">
+              김상주 이장님 / 백향 / 심우영 / 윤서미소 / 이수미 /
+            </p>
+            <p class="names">정권기 / 조환희 / 팀김박감</p>
+          </div>
+        </li>
+        <li class="story-meta_row">
+          <h3 class="story-meta_label">후원</h3>
+          <div class="story-meta_body">
+            <p>전라남도 / (재) 전라남도 문화재단</p>
+          </div>
+        </li>
+      </ul>
+    </template>
+    <template id="tpl-stage-0-video">
+      <figure class="detail-media">
+        <video
+          class="detail-video"
+          playsinline
+          preload="metadata"
+          poster="/images/story0_ian.png"
+          controls
+        >
+          <source
+            src="https://cdn.tain-gozang.com/story0_ian.mp4"
+            type="video/mp4"
+          />
+        </video>
+        <!-- <button
+          class="btn-video"
+          data-action="toggle-video"
+          aria-label="영상 재생"
+          aria-pressed="false"
+        >
+          <span class="btn-video_circle"
+            ><img src="/images/btn-video_circle.png" alt=""
+          /></span>
+          <span class="btn-video_play"
+            ><img src="/images/btn-video_play.png" alt=""
+          /></span>
+        </button> -->
+      </figure>
+      <div class="detail-credit">
+        <h3 class="credit-label">제작</h3>
+        <div class="credit-name">
+          <span class="kr">이안</span>
+          <span class="en">Park JunSang</span>
+        </div>
+      </div>
+    </template>
+    <template id="tpl-stage-1">
+      <div class="story-text">
+        <p>1막. 불어오다</p>
+        <p>
+          달빛이 머무는 여름밤, 고장마을에 바람이 불어왔다. 낮의 열기를 머금은
+          공기는 여전히 무겁고 축축했으나, 스쳐 간 바람은 놀랍도록 선선했다. 그
+          순간 허름한 초가집 안에서 한 아이가 첫울음을 터뜨렸다. 뜨겁게 터져
+          나온 울음은 바람과 부딪혀 지붕 위로 흘러올랐다.
+        </p>
+        <p>
+          바람은 갈대밭을 스치며 신선한 숨결을 퍼뜨렸다. 바다는 달빛 아래 물결을
+          일렁이며 화답했다. 달빛 속에서 그물을 손 보던 늙은 어부는 바람에
+          섞여든 울음을 듣고 중얼거렸다.
+        </p>
+        <p>“또 한 줄기 바람이 이 땅을 찾았구먼.”</p>
+        <p>2막. 만나다</p>
+        <p>
+          소년은 짠내를 맡으며 바다에서 자라났다. 여름이면 갯벌에서 조개를 줍고,
+          가을이면 만선을 꿈꾸며 낡은 배 위에서 밤을 지새웠다. 매서운 겨울바람이
+          뺨을 훑고 지나가면, 어머니가 쥐여준 손난로가 소년의 손바닥을 데웠다.
+        </p>
+        <p>
+          바다는 소년의 놀이터이자 스승이었다. 흰 수염이 가득한 노인은 옛 서씨의
+          이야기를 들려주며 마을의 뿌리를 일깨워주었고, 손이 거친 어부 아저씨는
+          풍랑을 만났던 밤을 이야기하며 거친 파도를 견디는 법을 가르쳐주었다.
+        </p>
+        <p>3막. 깃들다</p>
+        <p>
+          소년은 청년이 되어 고장마을에 자리를 잡았다. 떠돌던 바람 같던 걸음은
+          이제 돌담에 뿌리 내린 들풀처럼 숨을 고르게 되었다. 그는 새벽마다
+          바다로 나가 그물을 던졌고, 저녁이면 만선의 꿈을 품은 채 잠들었다.
+        </p>
+        <p>
+          함께 자라던 이들이 하나둘 떠나도 그는 남았다. 그들과 건넌 파도, 함께
+          손질한 그물, 불빛을 나눠 가진 새벽의 기억들이 뿌리처럼 깊어져 그의
+          삶을 붙들었다.
+        </p>
+        <p>4막. 불어넣다</p>
+        <p>
+          완연한 바다 사내가 된 그는 더 이상 바람에 흔들리기만 하는 존재가
+          아니었다. 이제 그는 고요한 마을에 새 풍랑을 일으키는 사람이 되었다.
+        </p>
+        <p>
+          날이 궂은 날에도, 만선의 꿈이 꺾인 날에도 그는 바다로 나섰다. 풍랑이
+          치는 날이면 오히려 크게 웃으며 배를 몰았다. 그의 활기는 꾸준한 해풍이
+          되어 마을 사람들의 가슴마다 작은 파도를 일렁이게 했다.
+        </p>
+        <p>
+          그의 숨결은 지친 이들에게 다시 일어설 용기를 불어넣었고, 바닷가에서
+          터져 나온 노랫소리는 저녁 바람에 실려 창호지를 흔들며 집집마다
+          스며들었다.
+        </p>
+        <p>5막. 다시 떠나다</p>
+        <p>
+          세월은 무심히 흘러 사내는 마을의 터줏대감이 되어 있었다. 숱한 풍랑
+          속에서도 꺾이지 않았던 그의 삶은 이제 마지막 숨결이 되어 바람으로
+          흩어지려 했다. 그 찰나, 골목 너머 초가집에서 또 한 아이의 울음이 터져
+          나왔다.
+        </p>
+        <p>
+          그 울음은 바람에 실려 대밭을 흔들고, 바다는 은빛 물결로 화답했다.
+          사내는 희미한 눈빛으로 하늘을 올려다보았다. 오래전 자신이 처음 이
+          마을을 흔들던 바람이었듯, 이제 또 다른 바람이 이 땅에 깃드는 것을
+          느꼈다.
+        </p>
+        <p>
+          그는 미소를 남기고 눈을 감았다. 몸은 흙으로 돌아갔으나 숨결은 바람이
+          되어 마을을 감쌌다. 떠나도 머물며, 흩어져도 이어져, 고장마을엔 다시
+          새로운 바람이 불어오고 있었다.
+        </p>
+      </div>
+      <ul class="story-meta">
+        <li class="story-meta_row">
+          <h3 class="story-meta_label">이야기</h3>
+          <div class="story-meta_body">
+            <p class="desc">
+              고장마을이 지닌 시간의 결을 담은 글입니다.<br />마을의 풍경과 오래
+              이어져 온 이야기, 그곳에 뿌리내린 사람들의 삶을 조망하며 그 시간을
+              서사적으로 남겨보았습니다.
+            </p>
+          </div>
+        </li>
+      </ul>
+    </template>
+    <template id="tpl-stage-2">
+      <figure class="detail-media">
+        <video
+          class="detail-video"
+          playsinline
+          preload="metadata"
+          poster="/images/story0_ian.png"
+          controls
+        >
+          <source
+            src="https://cdn.tain-gozang.com/story0_ian.mp4"
+            type="video/mp4"
+          />
+        </video>
+      </figure>
+      <button
+        class="btn-transcript"
+        data-accordion-btn
+        aria-expanded="false"
+        aria-controls="transcript-stage2"
+        id="transcript-btn-stage2"
+      >
+        화면 해설
+      </button>
+      <div
+        class="transcript-panel"
+        data-accordion-panel
+        role="region"
+        aria-labelledby="transcript-btn-stage2"
+        id="transcript-stage2"
+      >
+        <div class="story-text">
+          <p>
+            <strong>[00:00 - 00:14]</strong>
+            <br />
+            (풀벌레 우는 소리, 바람 소리와 함께 영상이 시작된다. 맑고 푸른 하늘
+            아래, 연둣빛 논 한가운데 대나무 장대가 우뚝 서 있다. 논 중간에
+            꽂혀있는 장대 끝에 묶인 주황색 깃발이 바람을 이기지 못할 듯 펄럭이며
+            '파닥파닥' 소리를 낸다. 저 멀리 낮은 능선의 산들과 전신주가
+            늘어져있다.)
+          </p>
+          <hr />
+          <p>
+            <strong>[00:15 - 00:39]</strong>
+            <br />
+            <em>
+              (이야기) "옛날 옛적 여수 화양면에 서씨라는 이가 살았디... 달성을
+              본관으로 둔 서씨는 잔뼈가 굵고 능한 어부였지라. 이날도 어김없이
+              배를 타고 고기 잡으러 바다로 나갔는디..."</em
+            >
+          </p>
+          <p>
+            <strong>[00:40 - 01:02]</strong>
+            <br />
+            <span class="p">
+              "저, 달성 서씨들이, 화양면에서 인자 뱃놀이를 하면서 어장을 하다가
+              이렇게 저렇게 사는데...”
+            </span>
+          </p>
+          <p>
+            <em
+              >(이야기) “헌디 배가 바다로 나갈수록 바람이 영 심상찮더니, 이대로
+              가다간 배를 바다로 끌고 갈 판인지라. 아이고 이를 어찌해야
+              쓸까잉....”</em
+            >
+          </p>
+          <p>
+            <span class="p">
+              “태풍이 어느 날 갑작시리 이렇게 오는 거여. 태풍이 와가지고 마산
+              쪽으로 몰려온 거여, 밀려오는 거여. 그래가지고 여기 와서 서씨들이
+              자리를 잡고..."
+            </span>
+          </p>
+          <hr />
+          <p>
+            <strong>[01:03 - 01:23]</strong>
+            <br />
+            <span class="g">
+              "예전에는 태풍 오면은 막 저기 다 넘어가고, 여기 반문학꼬(마을 앞
+              학교)까지 왔응께 바닷물이. 저 밑에 둑이 없어갖고, 맞아 맞아. 요
+              앞에도 막... 동네 앞에도... 요 곁에 고랑 논에까지 바닷물이 다
+              들어왔어."
+            </span>
+          </p>
+          <p>
+            (황금빛으로 익어가는 벼가 바람에 일렁이는 논, 그 너머로 갯벌과
+            이어지는 울타리를 비추는 화면)
+          </p>
+          <p>
+            <strong>[01:24 - 01:35]</strong>
+            <br />
+            <span class="p"
+              >"거기가 옛날에 여자가 죽어갖고... 그 묻어놓은 거기, 거기 그
+              자리여.”</span
+            >
+          </p>
+          <p>
+            <em>
+              (이야기) “이에 목숨 건진 서씨는 자기를 살려준 이 땅을 운명이라
+              여기고 그곳에 터를 잡기로 했디."</em
+            >
+          </p>
+          <hr />
+          <p>
+            <strong>[01:36 - 02:15]</strong>
+            (고장마을 전경. 옹기종기 모인 집들과 기와지붕.)
+            <br />
+            <span class="p">
+              "이 고장이라는 데가 원래 서씨들이 자리를 잡은 데요, 그리 잘 살고
+              있는데, 어느 땡땡 중이... '나 한 가지 말을 가르쳐줄게. 당신들
+              앞으로 부귀영화 살기가 편코 모든 것이 다 편합니다. 제 말을
+              들으세요.' 해서 '해봐라' 하니까.”
+            </span>
+          </p>
+          <p>
+            <span class="p">
+              “요 앞에 버스 다니는 우에 길 있지? 그 길을 막으라 그랬어. 교회
+              있는 쪽 그쪽에는 말하자면 쥐고, 고양이가 인자 저쪽에... 쥐가
+              건너와서 고양이가 탁 잡아먹어버리니까."
+            </span>
+          </p>
+          <hr />
+          <p>
+            <strong>[02:16 - 02:34] </strong>
+            <br />
+            (펼쳐진 회색빛 갯벌. 물이 빠진 자리에는 갯벌을 드나드는 작은 배 한
+            척과 물길이 구불구불 나 있다.)
+          </p>
+          <p>
+            <span class="g">
+              "맨날 바닥(바다/갯벌)에서 살았으니까 바닥 이야기지 뭐. 맛도 잡고,
+              꼬막도 잡고, 기(게)도 잡고, 짱어도 잡고..." (질문자: "예전에는 기
+              어찌 잡으셨어요?") "손으로! 손으로 주서서(주워서)."
+            </span>
+          </p>
+          <hr />
+          <p>
+            <strong>[02:35 - 03:26]</strong>
+            <br />
+            <em
+              >(이야기) “서씨네 곳간을 따서 고장이라는 마을이 생겨 불었거든. 그
+              뿐이랴. 전주 이씨, 김해 김씨, 순천 김씨...”</em
+            >
+          </p>
+          <p>
+            <span class="p">
+              “전주에서, 광양으로 해가지고 순천에 여기까지 오는거여. 여 와서
+              자리잡고 사는데.”
+            </span>
+          </p>
+          <p>...</p>
+          <p>(인접한 마을과 갯벌의 구역을 나누기 시작)</p>
+          <p>
+            <span class="g">
+              "...얼마나 우리들 말뚝 박고 댕긴지 알아요? 우리들도! 그 띨 적에?
+              우리가 다 박았어. 나가(내가) 얼마나 박았는지 알아? 다 널타고 뭣
+              타고 나가 많이 박았어. 지금은 다 없어졌지. 지금 다 없어져버렸제."
+            </span>
+          </p>
+          <p>
+            <span class="p">
+              “누가 들어왔냐면, 광산 김씨, 그 분들이 들어온 거여. 그러고나서
+              김해 김씨, 이씨, 뭐 뭐...”
+            </span>
+          </p>
+          <p>
+            (갯벌 위로 하얀 백로 한 마리가 우아하게 날갯짓하며 지나간다. 이어서
+            여러 성씨가 모여 살게 된 마을의 내력을 읊조리며 영상이 천천히
+            마무리된다.)
+          </p>
+        </div>
+      </div>
+    </template>
+    <template id="tpl-stage-2-2">
+      <div
+        class="bookstack"
+        data-bookstack
+        data-state="idle"
+        data-selected="-1"
+        data-hover="-1"
+      >
+        <div class="bookstack-hint" role="status" aria-live="polite">
+          <span class="hint-icon" aria-hidden="true">
+            <img src="/images/hint_icon.png" alt="" />
+          </span>
+          <span class="hint-text">
+            <span class="hint">
+              책자를 클릭해 넘겨보세요. 소리가 함께 재생됩니다.
+            </span>
+          </span>
+        </div>
+        <div class="bookstack-stage">
+          <div class="bookstack-stack">
+            <button class="btn-book" data-book="0">
+              <img src="/images/book1.webp" loading="lazy" alt="책자1" />
+            </button>
+            <button class="btn-book" data-book="1">
+              <img src="/images/book2.webp" loading="lazy" alt="책자2" />
+            </button>
+            <button class="btn-book" data-book="2">
+              <img src="/images/book3.webp" loading="lazy" alt="책자3" />
+            </button>
+            <button class="btn-book" data-book="3">
+              <img src="/images/book4.webp" loading="lazy" alt="책자4" />
+            </button>
+          </div>
+          <div class="bookstack-viewer">
+            <button class="btn-close">
+              <img src="/images/btn-close.png" alt="닫기" />
+            </button>
+            <div class="book-pages"></div>
+          </div>
+          <audio class="audio-22-amb" preload="metadata" loop>
+            <source src="" type="audio/mpeg" />
+          </audio>
+          <audio class="audio-22-book" preload="metadata" loop>
+            <source src="" type="audio/mpeg" />
+          </audio>
+        </div>
+      </div>
+      <ul class="story-meta">
+        <li class="story-meta_row">
+          <h3 class="story-meta_label">이야기</h3>
+          <div class="story-meta_body">
+            <p class="desc">
+              ‘겹과 겹’은 전남 순천시 별량면에 위치한 ‘고장 마을’의 장소성을
+              어떻게 기록할지 고민하며 시작한 작업이다. 두 관찰자는 낯선 곳에서
+              자신의 위치를 가늠하며 포착되지 않는 길들을 따라갔다.
+              <br /><br />
+              갯벌과 마을은 서로 깊게 연루되어 있다. 이를 감각하는 다양한 관점을
+              마주했다. 비/인간 거주민들을 일종의 화자로 설정하고 각기 다른
+              층위에서 말하는 ‘이곳’의 복잡한 정동을 그리고자 하였다.
+              <br /><br />
+              그 과정에서 이미지와 소리는 시간에 따라 변하는 장소와 더불어
+              희미하고, 또렷하고, 왜곡되기도 하는 기억의 비선형성을 표현한다.
+            </p>
+          </div>
+        </li>
+      </ul>
+    </template>
+    <template id="tpl-stage-3">
+      <figure class="detail-media">
+        <video
+          class="detail-video"
+          playsinline
+          preload="metadata"
+          poster="/images/story3_sorigolnamdo.png"
+          controls
+        >
+          <source
+            src="https://cdn.tain-gozang.com/story3_sorigolnamdo.mp4"
+            type="video/mp4"
+          />
+        </video>
+      </figure>
+      <ul class="story-meta">
+        <li class="story-meta_row">
+          <h3 class="story-meta_label">음원</h3>
+          <div class="story-meta_body">
+            <audio class="audio_el" preload="metadata">
+              <source src="/sounds/story3_sorigolnamdo.mp3" type="audio/mpeg" />
+            </audio>
+            <div class="audio_ui">
+              <div class="audio_bar" data-action="seek" aria-label="재생 위치">
+                <button
+                  class="btn-audio"
+                  data-action="toggle-audio"
+                  aria-label="재생/일시정지"
+                  aria-pressed="false"
+                >
+                  <img src="/images/btn-audio.png" alt="" />
+                </button>
+                <div class="audio_marker" aria-hidden="true">
+                  <img src="/images/track_marker.png" alt="" />
+                </div>
+              </div>
+              <div class="audio_time" aria-label="재생 시간">
+                <span class="audio_current">00:00</span>
+                <span class="audio_total">05:00</span>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="story-meta_row">
+          <h3 class="story-meta_label">이야기</h3>
+          <div class="story-meta_body">
+            <p class="desc">불어오는 바람, 웅크린 움직임.</p>
+          </div>
+        </li>
+        <li class="story-meta_row">
+          <h3 class="story-meta_label">참여</h3>
+          <div class="story-meta_body">
+            <p class="desc">
+              소리골남도<br />배양순 - 소징,꽹과리,오션드럼,스프링드럼,레인스틱
+              <br />전남숙 - 구음,워낭<br />김윤설 - 대징,장구<br />신승희 - 북
+            </p>
+          </div>
+        </li>
+        <li class="story-meta_row">
+          <h3 class="story-meta_label">영상촬영·제작</h3>
+          <div class="story-meta_body">
+            <p class="desc">이안</p>
+          </div>
+        </li>
+        <li class="story-meta_row">
+          <h3 class="story-meta_label">도움</h3>
+          <div class="story-meta_body">
+            <p class="desc">심우영 (소리골남도)</p>
+          </div>
+        </li>
+      </ul>
+    </template>
+    <template id="tpl-stage-4">
+      <div class="story-text">
+        <p>
+          옛날 옛적, 여수 화양면에 서씨라는 이가 살았디. 달성을 본관으로 둔
+          서씨는, 잔뼈가 굵고 능한 어부였지라. 그날도 어김없이 배를 타고 고기
+          잡으러 바다로 나갔는디, 바닷바람이 어째 좀 거세게 불더라꼬. 그래도
+          서씨는 애써 모른 척 혀부렀어. 배 곪는 것보단 바닷바람에 맞서는 게
+          낫것다 싶었던 거여. 헌디 배가 바다로 나갈수록 바람이 영 심상찮더니
+          이대로 가다간 배를 바다로 끌고 갈 판이지 뭐여.
+        </p>
+        <p>“아이고, 이 일을 어째야 쓰까잉….”</p>
+        <p>
+          서씨는 그제야 발을 동동 구르먼서 바다를 노려봤어. 파도는 점점
+          높아져부렀고, 당장이라도 쬐깐한 배를 꿀꺽 삼켜뿔 판이었지. 그때, 서씨
+          머릿속에 퍼뜩 어매가 해준 말이 떠올라부렀어.
+        </p>
+        <p>“서씨야, 너는 쥐여. 쥐.”</p>
+        <p>어매 말을 들은 어린 서씨는 얼굴이 벌게지며 말했디.</p>
+        <p>“아니, 어느 누가 지 아들더러 쥐라 한다요?”</p>
+        <p>어매는 허허 웃으면서 달아오른 서씨 머릴 슬그머니 쓰다듬어줬지.</p>
+        <p>“다 뜻이 있응게로 그러지.”</p>
+        <p>
+          그땐 그 말이 영 이해가 안 갔지만, 지금 바다 위에서 허우적대는 이
+          상황에선 기묘하게 마음에 와 닿더라. 서씨는 쥐가 가진 재주를 떠올렸디.
+          일단 쥐는 똑똑했지라. 숨겨둔 곡식 귀신같이 찾아내는 거 보믄 말이디. 또
+          민첩하기도 참 민첩해서 고양이도 따라잡기 힘드니 그것도 재주라면
+          재주였지라. 마지막으로 쥐는 어디다 던져놔도 억세게 살아붙는 놈
+          아니더냐꼬.
+        </p>
+        <p>“그래. 나는 쥐여. 쥐!”</p>
+        <p>
+          그렇게 되뇌며, 서씨는 배를 돌려부렀어. 그리고 오랜 뱃사람의 감각으로,
+          서서히 육지를 향해 나아갔디. 온몸의 기운이 다 빠질 무렵, 서씨의 눈앞에
+          땅이 보이기 시작했디야.
+        </p>
+        <p>“살았다! 살았어잉!”</p>
+        <p>
+          서씨는 어매 젖 먹던 힘까지 끌어모아 땅에 닿았고, 그 순간 눈물이 왈칵
+          쏟아졌어.
+        </p>
+        <p>“어매 말이 맞았네잉! 어매 말이 맞았어!”</p>
+        <p>
+          그리 목숨 건진 서씨는, 자기를 살려준 그 땅을 운명이라 여기고 그곳에
+          터를 잡기로 했디. 몇 해가 흘러, 자리를 잡은 서씨 곳간엔 곡식이 수북이
+          쌓였어. 지나가던 나그네 하나가 그 곳간을 보고 물었디.
+        </p>
+        <p>“혼자서 다 먹지도 못할 곡식을 뭣하러 이리 쌓아뒀소잉?”</p>
+        <p>서씨는 허허 웃으면서 말했지라.</p>
+        <p>“곳간에 곡식이 넉넉해야 쥐도 잘 사는 법 아니것소잉.”</p>
+        <p>
+          나그네는 그 말뜻을 헤아리지 못하고 머리를 갸웃거리대. 그라니까 서씨가
+          또 말했지라.
+        </p>
+        <p>
+          “무르익은 곡식이 쌓여가믄 인연도 영글어불 것이다. 그 말이여. 때가 되면
+          다시 여기를 들러보소.”
+        </p>
+        <p>
+          나그네는 그 말을 허풍처럼 흘려듣고 발걸음을 옮겼지. 하지만 몇 해 뒤,
+          다시 그 길을 지나던 나그네는 놀랄 수밖에 없었디. 서씨의 곳간을 따서
+          ‘고장(庫莊)’이라는 마을이 생겨 불었거든. 그 뿐이랴. 전주 이씨, 김해
+          김씨, 순천 김씨, 광산 김씨, 김녕 박씨, 함안 조씨, 강릉 유씨, 밀양
+          박씨, 진주 강씨까지 새로운 인연들이 하나둘 마을에 모여들어 터를 잡고
+          살고 있었다 이거여.
+        </p>
+        <p>
+          “허허, 서씨 자네 말대로… 이 마을에 인연들이 잔뜩 영글어불었구먼잉.”
+        </p>
+        <p>그렇게 나그네는 웃으며 고장마을을 지나쳤디야.</p>
+      </div>
+      <ul class="story-meta">
+        <li class="story-meta_row">
+          <h3 class="story-meta_label">이야기</h3>
+          <div class="story-meta_body">
+            <p class="desc">
+              고장마을이 지닌 시간의 결을 담은 글입니다.<br />마을의 풍경과 오래
+              이어져 온 이야기, 그곳에 뿌리내린 사람들의 삶을 조망하며 그 시간을
+              서사적으로 남겨보았습니다.
+            </p>
+          </div>
+        </li>
+      </ul>
+    </template>
+    <template id="tpl-stage-4-2">
+      <figure class="detail-media">
+        <video
+          class="detail-video"
+          playsinline
+          preload="metadata"
+          poster="/images/story4_sorigolnamdo.png"
+          controls
+        >
+          <source
+            src="https://cdn.tain-gozang.com/story4_sorigolnamdo.mp4"
+            type="video/mp4"
+          />
+        </video>
+      </figure>
+      <ul class="story-meta">
+        <li class="story-meta_row">
+          <h3 class="story-meta_label">음원</h3>
+          <div class="story-meta_body">
+            <audio class="audio_el" preload="metadata">
+              <source src="/sounds/story4_sorigolnamdo.mp3" type="audio/mpeg" />
+            </audio>
+            <div class="audio_ui">
+              <div class="audio_bar" data-action="seek" aria-label="재생 위치">
+                <button
+                  class="btn-audio"
+                  data-action="toggle-audio"
+                  aria-label="재생/일시정지"
+                  aria-pressed="false"
+                >
+                  <img src="/images/btn-audio.png" alt="" />
+                </button>
+                <div class="audio_marker" aria-hidden="true">
+                  <img src="/images/track_marker.png" alt="" />
+                </div>
+              </div>
+              <div class="audio_time" aria-label="재생 시간">
+                <span class="audio_current">00:00</span>
+                <span class="audio_total">05:00</span>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="story-meta_row">
+          <h3 class="story-meta_label">이야기</h3>
+          <div class="story-meta_body">
+            <p class="desc">
+              고장마을의 유래 설화를 해석한 판소리. 전여울 작가의 산문
+              [고장마을: 곡식처럼 인연이 영그는 곳]을 기반으로 만들어졌다.
+            </p>
+          </div>
+        </li>
+        <li class="story-meta_row">
+          <h3 class="story-meta_label">참여</h3>
+          <div class="story-meta_body">
+            <p class="desc">
+              배양순 - 소리북<br />전남숙 - 판소리<br />MixTon(김상수) - 녹음
+            </p>
+          </div>
+        </li>
+        <li class="story-meta_row">
+          <h3 class="story-meta_label">영상촬영·제작</h3>
+          <div class="story-meta_body">
+            <p class="desc">이안</p>
+          </div>
+        </li>
+        <li class="story-meta_row">
+          <h3 class="story-meta_label">도움</h3>
+          <div class="story-meta_body">
+            <p class="desc">심우영 (소리골남도)</p>
+          </div>
+        </li>
+      </ul>
+    </template>
+    <template id="tpl-stage-5">
+      <figure class="detail-media">
+        <video
+          class="detail-video"
+          playsinline
+          preload="metadata"
+          poster="/images/story5_jeondohee.webp"
+          controls
+        >
+          <source
+            src="https://cdn.tain-gozang.com/story5_jeondohee.mp4"
+            type="video/mp4"
+          />
+        </video>
+      </figure>
+      <div class="detail-credit">
+        <h3 class="credit-label">제작</h3>
+        <div class="credit-name">
+          <span class="kr">전도희</span>
+          <span class="en">leammonn</span>
+        </div>
+      </div>
+    </template>
+    <template id="tpl-stage-5-2">
+      <div class="story-top">
+        <div class="story-credit">
+          <p>2025.11.29 ~ 2025.12.03</p>
+          <p>장천 노랑극장(장천 6길 8)</p>
+          <p>참여: 소리골남도 / 호이요 /이안 / 전여울 / 전도희</p>
+          <p>기획: 이십이 / 김산</p>
+          <p>후원: 전라남도 / (재)전남문화재단</p>
+        </div>
+        <div class="story-text">
+          <p>
+            전시 «타인의 고장--옮아가기»는 ‘순천 별량면 마산리 고장마을’이라는
+            구체적인 장소를 기반으로,
+            <em>타인의 삶과 그 감각의 밀도에 잠시 귀기울이는 자리다.</em>
+          </p>
+        </div>
+      </div>
+      <hr />
+      <div class="gallery" data-gallery data-mode="grid">
+        <button
+          class="btn-toggle"
+          data-action="toggle-gallery"
+          aria-label="갤러리 보기 전환"
+        >
+          <img src="/images/btn-toggle.png" alt="" />
+        </button>
+        <div class="gallery-grid" data-gallery-grid></div>
+        <div class="gallery-viewer" data-gallery-viewer>
+          <div class="viewer-frame">
+            <button
+              class="viewer-prev"
+              data-action="viewer-prev"
+              aria-label="이전 이미지"
+            >
+              <img src="/images/arrow-left.png" alt="" />
+            </button>
+            <div class="viewer-swiper swiper" data-viewer-swiper>
+              <div class="swiper-wrapper" data-viewer-wrapper></div>
+            </div>
+            <button
+              class="viewer-next"
+              data-action="viewer-next"
+              aria-label="다음 이미지"
+            >
+              <img src="/images/arrow-right.png" alt="" />
+            </button>
+          </div>
+
+          <p class="viewer-caption" data-viewer-caption></p>
+        </div>
+        <hr />
+      </div>
+      <ul class="story-meta">
+        <li class="story-meta_row">
+          <h3 class="story-meta_label">기록 촬영</h3>
+          <div class="story-meta_body">
+            <p><em>백향</em></p>
+            <p>@h_freeeeee</p>
+            <p>qorgid4@naver.com</p>
+          </div>
+        </li>
+      </ul>
+    </template>
+  </body>
+</html>

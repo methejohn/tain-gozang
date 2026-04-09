@@ -1,0 +1,92 @@
+@use '../util/mixin' as *;
+
+* {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+}
+*,
+:after,
+:before {
+  box-sizing: border-box;
+}
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+ul {
+  list-style: none;
+}
+hr {
+  border: none;
+  height: 0.033rem;
+  background: #000;
+}
+.underline {
+  text-decoration: underline;
+  text-decoration-thickness: 0.033rem;
+  text-underline-offset: 0.2rem;
+}
+html,
+body {
+  font-family: 'SUIT Variable', sans-serif;
+  font-size: 30px;
+  font-weight: 200;
+  font-style: normal;
+  line-height: 1.2;
+
+  font-smooth: antialiased;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  overflow: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-height: 950px), (max-width: 1650px) {
+  html,
+  body {
+    font-size: 25px;
+  }
+}
+
+@media (max-height: 800px), (max-width: 1440px) {
+  html,
+  body {
+    font-size: 20px;
+  }
+}
+
+@media (max-height: 600px), (max-width: 1110px) {
+  html,
+  body {
+    font-size: 16px;
+  }
+}
+
+@include min() {
+  html,
+  body {
+    font-size: 12px;
+  }
+}
+
+@include touch() {
+  .app {
+    .sidebar {
+      .sound {
+        display: none;
+      }
+    }
+  }
+}

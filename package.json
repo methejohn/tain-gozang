@@ -1,0 +1,20 @@
+{
+  "name": "tain_gozang",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "deploy": "vercel --prod"
+  },
+  "type": "module",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "swiper": "^12.1.2",
+    "vercel": "^50.32.5",
+    "vite": "^6.4.1"
+  }
+}

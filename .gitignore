@@ -1,0 +1,11 @@
+# Vercel
+.vercel/
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Videos
+videos/
+*.mp4

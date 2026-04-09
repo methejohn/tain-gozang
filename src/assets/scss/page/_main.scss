@@ -1,0 +1,231 @@
+@use '../util/mixin' as *;
+
+.app {
+  position: relative;
+  height: 100%;
+  .main {
+    height: 100%;
+    canvas {
+      display: block;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+
+      background-color: #6dc396;
+      background-image: url('/images/bg.webp');
+      background-size: cover;
+      background-repeat: no-repeat;
+
+      background-blend-mode: screen;
+    }
+  }
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    opacity: 0;
+    margin: 2em 1.5em;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2em;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    &.open {
+      opacity: 1;
+    }
+
+    @include min {
+      font-size: 20px;
+      gap: 3em;
+    }
+    .btn-sound,
+    .btn-story {
+      position: relative;
+      width: 3em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.125em;
+      pointer-events: auto;
+      .circle {
+        width: 0.9em;
+        height: 0.9em;
+        border: 0.033em solid #000;
+        border-radius: 50%;
+        background: transparent;
+        transition: background-color 0.2s ease;
+      }
+      &[aria-pressed='true'] {
+        .circle {
+          background: #000;
+        }
+      }
+      img {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: auto;
+      }
+    }
+    .sound {
+      .sound-panel {
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        &.open {
+          opacity: 1;
+        }
+        .sound-hint {
+          position: absolute;
+          top: 3em;
+          left: 4em;
+          font-size: 0.5em;
+          border: 0.5px solid #000;
+          background: #fff;
+          padding: 0.5em 0.8em;
+          @include min {
+            top: 4.5em;
+          }
+        }
+        .progress-bar {
+          position: absolute;
+          left: 50%;
+          transform: translateX(-50%);
+
+          display: flex;
+          align-items: center;
+          gap: 0.25em;
+          z-index: 1;
+
+          .track {
+            position: relative;
+            width: 10em;
+            height: 0.3em;
+            border-radius: 1em;
+            background: #000;
+            .track-marker {
+              position: absolute;
+              top: 50%;
+              left: 0;
+              transform: translateY(-50%);
+              width: 0.4em;
+              height: 0.4em;
+              img {
+                width: 100%;
+                height: auto;
+              }
+            }
+          }
+          .marker {
+            img {
+              width: 0.6em;
+              height: auto;
+            }
+          }
+        }
+      }
+    }
+
+    .zoom {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25em;
+      pointer-events: auto;
+    }
+    .story {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1em;
+
+      .story-panel {
+        position: absolute;
+        top: 2em;
+        left: 0;
+        border: 0.017rem solid #000;
+        background: #fff;
+        padding: 1em;
+
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        @include min {
+          border: 0.25px solid #000;
+        }
+        &.open {
+          opacity: 1;
+          pointer-events: auto;
+        }
+        .story-list {
+          display: flex;
+          flex-direction: column;
+          .story-item {
+            position: relative;
+            display: flex;
+            gap: 0.5em;
+            .story-link {
+              position: relative;
+              flex: 1;
+              display: flex;
+              padding-left: 0.125em;
+
+              button {
+                text-align: left;
+                line-height: 1.5em;
+                font-size: 0.5em;
+              }
+            }
+            &:not(:first-child) {
+              .story-stage {
+                padding-top: 0.5em;
+              }
+              .story-link {
+                border-top: 0.017rem solid #000;
+                @include min {
+                  border-top: 0.25px solid #000;
+                }
+              }
+            }
+
+            .story-stage {
+              width: 2.5em;
+              display: flex;
+              flex-direction: column;
+              gap: 0.5em;
+              button {
+                --icon-size: 100%;
+                position: relative;
+                img {
+                  width: var(--icon-size);
+                  height: auto;
+                }
+                .on {
+                  position: absolute;
+                  inset: 0;
+                  opacity: 0;
+                  pointer-events: none;
+                  transition: opacity 0.25s ease;
+                }
+                &.active {
+                  .on {
+                    opacity: 1;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

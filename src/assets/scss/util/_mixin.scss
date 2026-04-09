@@ -1,0 +1,17 @@
+@mixin min() {
+  @media (max-width: 700px) {
+    @content;
+  }
+}
+
+@mixin touch() {
+  @media (hover: none) and (pointer: coarse) {
+    @content;
+  }
+}
+
+@mixin touchMobile() {
+  @media (hover: none) and (pointer: coarse) and (max-width: 700px) {
+    @content;
+  }
+}
